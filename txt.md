@@ -23,3 +23,31 @@
                             if(origin_text[ii] in '!?。;'):
                                 ff.write('\n')
         ff.close()
+
+
+import re
+
+ff = open("rawdata.txt",'r',encoding='utf8')
+fh = open("processdata.txt",'a+',encoding='utf8')
+strs=ff.read()
+ss=re.sub("\t","",strs)
+ss=re.sub("．", ".", ss)
+titles=re.findall("\d+\.[\u4e00-\u9fa5]+",ss)
+lines=re.split("\d+\.[\u4e00-\u9fa5]+",ss)
+i=0
+tsv_list = []
+for li in lines:
+    if len(li) > 0:
+        s1=re.split("\问诊\d+",li)
+        s2=re.split("\d+\.",titles[i+1])
+        for sx in s1:
+            sx = re.sub("\n", "", sx)
+            if len(sx)> 0:
+                tsv_str = s2[1]+'\t'+sx
+                tsv_list.append(tsv_str)
+                fh.write(tsv_str+'\n')
+        if i< len (titles)-2:
+          i=i+1
+print(tsv_list)
+fh.close()
+ff.close()
